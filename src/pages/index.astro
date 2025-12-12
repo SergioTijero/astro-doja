@@ -1,0 +1,129 @@
+---
+import '../styles/global.css';
+
+// Fetch data from WordPress ACF Options Page
+const response = await fetch('https://dev.sergiotijero.com/entradas/wp-json/acf/v3/options/options');
+const data = await response.json();
+const acf = data.acf;
+
+const pageTitle = `${acf.hero_title} | ${acf.tour_name}`;
+---
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{pageTitle}</title>
+</head>
+<body>
+    <!-- Marquee animado superior -->
+    <div class="marquee-container">
+        <div class="marquee-content">
+            {acf.marquee_text} &nbsp;&bull;&nbsp; {acf.marquee_text}
+        </div>
+    </div>
+
+    <!-- Sección Hero -->
+    <section class="hero">
+        <h1>{acf.hero_title}</h1>
+        
+        <div class="hero-img-container">
+            <img src={acf.hero_image} alt={`${acf.hero_title} ${acf.tour_name} Flyer`}>
+        </div>
+
+        <div class="hero-details">
+            <span class="highlight-red">{acf.tour_name}</span>
+            <span>{acf.date_venue}</span>
+        </div>
+    </section>
+
+    <!-- Sección de Tickets -->
+    <section class="tickets-section" id="tickets">
+        <h2 class="section-title">ENTRADAS & MAPA</h2>
+
+        <div class="tickets-grid">
+            <div class="map-container fade-in-scroll">
+                <img src={acf.map_image} alt="Mapa de asientos">
+                <p style="text-align: center; font-size: 0.8rem; margin-top: 5px;">*MAPA REFERENCIAL*</p>
+            </div>
+
+            <div class="prices-container fade-in-scroll">
+                <!-- Zona Platinum -->
+                <div class="price-card" style="margin-bottom: 2rem;">
+                    <div class="price-row">
+                        <div class="zone-name">
+                            <span class="color-dot dot-plat"></span> PLATINUM
+                        </div>
+                        <div class="price-details">
+                            <div class="price-bbva">{acf.price_plat_promo} <span class="bbva-tag">BBVA -15%</span></div>
+                            <div class="price-regular">Regular: <span>{acf.price_plat_reg}</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Zona VIP -->
+                <div class="price-card">
+                    <div class="price-row">
+                        <div class="zone-name">
+                            <span class="color-dot dot-vip"></span> VIP
+                        </div>
+                        <div class="price-details">
+                            <div class="price-bbva">{acf.price_vip_promo} <span class="bbva-tag">BBVA -15%</span></div>
+                            <div class="price-regular">Regular: <span>{acf.price_vip_reg}</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 20px; font-size: 0.9rem; color: #666;">
+                    * Precios incluyen comisión de ticketera.<br>
+                    * Descuento BBVA hasta agotar stock.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <div class="cta-container">
+        <a href={acf.buy_link} class="btn-buy" target="_blank" rel="noopener noreferrer">COMPRAR ENTRADAS</a>
+        <p class="sale-date">{acf.sale_text}</p>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>UNA PRODUCCIÓN DE LIVE NATION</p>
+        <p>APDAYC | BBVA</p>
+        <p>&copy; 2026 DOJA CAT WORLD TOUR</p>
+    </footer>
+
+    <script>
+        // Intersection Observer para animaciones al hacer scroll
+        document.addEventListener("DOMContentLoaded", function() {
+            const observerOptions = {
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const target = entry.target as HTMLElement;
+                        target.style.opacity = "1";
+                        target.style.transform = "translateY(0)";
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            const fadeElements = document.querySelectorAll('.fade-in-scroll, .price-card');
+            
+            fadeElements.forEach(el => {
+                const element = el as HTMLElement;
+                element.style.opacity = "0";
+                element.style.transform = "translateY(30px)";
+                element.style.transition = "opacity 0.8s ease-out, transform 0.8s ease-out";
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>

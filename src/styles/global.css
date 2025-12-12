@@ -1,0 +1,279 @@
+/* Variables CSS */
+:root {
+    --bg-color: #f4f4f4;
+    --text-color: #111111;
+    --accent-red: #cc0000;
+    --platinum-color: #ebbdc6;
+    --vip-color: #cf8eb9;
+    --font-main: 'Arial Black', 'Impact', sans-serif;
+    --font-body: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+    line-height: 1.2;
+}
+
+/* Marquee superior */
+.marquee-container {
+    background: var(--text-color);
+    color: var(--bg-color);
+    padding: 10px 0;
+    overflow: hidden;
+    white-space: nowrap;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+}
+
+.marquee-content {
+    display: inline-block;
+    animation: scroll 20s linear infinite;
+    font-family: var(--font-main);
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+@keyframes scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+/* Hero Section */
+.hero {
+    margin-top: 60px;
+    min-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    border-bottom: 2px solid var(--text-color);
+}
+
+.hero h1 {
+    font-family: var(--font-main);
+    font-size: clamp(3rem, 10vw, 8rem);
+    text-transform: uppercase;
+    line-height: 0.9;
+    margin-bottom: 1rem;
+    opacity: 0;
+    transform: translateY(50px);
+    animation: fadeUp 1s forwards 0.5s;
+}
+
+.hero-img-container {
+    width: 100%;
+    max-width: 1000px;
+    margin: 20px auto;
+    border: 2px solid var(--text-color);
+    box-shadow: 10px 10px 0px var(--text-color);
+    opacity: 0;
+    animation: fadeIn 1.5s forwards 0.2s;
+}
+
+.hero-img-container img {
+    width: 100%;
+    display: block;
+}
+
+.hero-details {
+    margin-top: 2rem;
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.hero-details span {
+    display: block;
+    margin: 5px 0;
+}
+
+.highlight-red {
+    color: var(--accent-red);
+}
+
+/* Tickets Section */
+.tickets-section {
+    padding: 4rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.section-title {
+    font-family: var(--font-main);
+    font-size: 3rem;
+    text-align: center;
+    margin-bottom: 3rem;
+    text-transform: uppercase;
+}
+
+.tickets-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+}
+
+.map-container {
+    border: 1px solid #ccc;
+    padding: 10px;
+    background: white;
+}
+
+.map-container img {
+    width: 100%;
+    height: auto;
+}
+
+/* Cards de precio */
+.price-card {
+    border: 2px solid var(--text-color);
+    padding: 2rem;
+    background: white;
+    transition: transform 0.3s ease;
+}
+
+.price-card:hover {
+    transform: scale(1.02);
+    box-shadow: 5px 5px 0px var(--accent-red);
+}
+
+.price-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid #ddd;
+}
+
+.zone-name {
+    font-family: var(--font-main);
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.color-dot {
+    width: 20px;
+    height: 20px;
+    display: inline-block;
+    border: 1px solid black;
+}
+
+.dot-plat { background-color: var(--platinum-color); }
+.dot-vip { background-color: var(--vip-color); }
+
+.price-details {
+    text-align: right;
+}
+
+.price-bbva {
+    font-weight: bold;
+    font-size: 1.2rem;
+    color: #004481;
+}
+
+.price-regular {
+    font-size: 0.9rem;
+    color: #666;
+    text-decoration: line-through;
+}
+
+.price-regular span {
+    text-decoration: none;
+    color: black;
+    font-weight: bold;
+}
+
+.bbva-tag {
+    background: #004481;
+    color: white;
+    padding: 2px 6px;
+    font-size: 0.7rem;
+    margin-left: 5px;
+    vertical-align: middle;
+}
+
+/* CTA Button */
+.cta-container {
+    text-align: center;
+    margin-top: 4rem;
+    padding-bottom: 4rem;
+}
+
+.btn-buy {
+    background-color: var(--text-color);
+    color: white;
+    padding: 1.5rem 4rem;
+    font-family: var(--font-main);
+    font-size: 2rem;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    display: inline-block;
+}
+
+.btn-buy:hover {
+    background-color: var(--accent-red);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+.sale-date {
+    margin-top: 1rem;
+    font-weight: bold;
+    color: #555;
+}
+
+/* Footer */
+footer {
+    background: var(--text-color);
+    color: white;
+    padding: 3rem;
+    text-align: center;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+footer p { margin-bottom: 10px; }
+
+/* Animaciones */
+@keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .tickets-grid {
+        grid-template-columns: 1fr;
+    }
+    .hero h1 {
+        font-size: 3rem;
+    }
+    .btn-buy {
+        width: 90%;
+        font-size: 1.5rem;
+    }
+}
